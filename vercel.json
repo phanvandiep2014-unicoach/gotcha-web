@@ -2,11 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "functions": {
-    "api/speaking-grade.js": { "maxDuration": 120 },
-    "api/speaking-chunk.js": { "maxDuration": 30 }
+    "api/pronounce.js": { "maxDuration": 120 }
   },
   "rewrites": [
-    { "source": "/sso", "destination": "/api/sso" }
+    { "source": "/sso", "destination": "/api/sso" },
+    { "source": "/api/speaking-chunk", "destination": "/api/pronounce?mode=chunk" },
+    { "source": "/api/speaking-grade", "destination": "/api/pronounce?mode=grade" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

@@ -13,6 +13,8 @@ import crypto from "crypto";
 import { getSession } from "./_lib/session.js";
 import { checkQuota, recordUsage } from "./_lib/quota.js";
 import { wavSeconds, sameOrigin, MAX_CLIP_SECONDS } from "./_lib/quota-rules.js";
+import speakingChunk from "./_lib/speaking-chunk.js";
+import speakingGrade from "./_lib/speaking-grade.js";
 
 // Map a 0–100 pronunciation score to an approximate IELTS-style band (transparent, coarse).
 function toBand(pron) {
@@ -67,6 +69,11 @@ function normalizeAzure(json) {
 }
 
 export default async function handler(req, res) {
+  // /api/speaking-chunk và /api/speaking-grade dùng chung function này (vercel.json rewrites),
+  // vì gói Vercel Hobby giới hạn 12 serverless function cho mỗi bản triển khai.
+  const mode = req.query?.mode;
+  if (mode === "chunk") return speakingChunk(req, res);
+  if (mode === "grade") return speakingGrade(req, res);
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   if (!sameOrigin(originOf(req))) return res.status(403).json({ error: "cross_origin" });
 

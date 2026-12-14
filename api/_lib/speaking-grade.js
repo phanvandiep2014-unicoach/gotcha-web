@@ -1,5 +1,6 @@
 // POST /api/speaking-grade  { answers: [{ part, question, transcript, annotated, source, durationSec, fluency, pron }] }
 // → { ok, mock, report } — báo cáo giám khảo: band từng tiêu chí có trích dẫn và mốc thời gian,
+// (vercel.json chuyển /api/speaking-grade tới /api/pronounce?mode=...: gói Vercel Hobby chỉ cho 12 function.)
 //   lỗi gắn mã Precisely, nhận xét theo Part, câu mẫu cao hơn một band.
 //
 // Không nhận âm thanh: âm thanh đã đi qua /api/speaking-chunk. Ở đây chỉ có chữ và số đo.
@@ -7,12 +8,12 @@
 //   - đã đăng nhập: PRECISELY_GRADES_PER_DAY (mặc định 10);
 //   - chưa đăng nhập: 1 lần mỗi ngày mỗi máy, và tối đa PRECISELY_ANON_GRADES_PER_DAY cho cả hệ thống.
 // Lỗi phía Claude: báo lỗi, không trừ lượt, không bịa điểm. Client giữ nguyên bảng điểm cũ.
-import { getSession } from "./_lib/session.js";
-import { ipKey } from "./_lib/quota.js";
-import { getUsageSeconds, addUsageSeconds } from "./_lib/db.js";
-import { sameOrigin, periodKey } from "./_lib/quota-rules.js";
-import { sanitizeAnswers, finalizeReport, mockRawReport, totalWords } from "./_lib/examiner-rules.js";
-import { gradeWithClaude, ExaminerError, EXAMINER_MODEL } from "./_lib/examiner.js";
+import { getSession } from "./session.js";
+import { ipKey } from "./quota.js";
+import { getUsageSeconds, addUsageSeconds } from "./db.js";
+import { sameOrigin, periodKey } from "./quota-rules.js";
+import { sanitizeAnswers, finalizeReport, mockRawReport, totalWords } from "./examiner-rules.js";
+import { gradeWithClaude, ExaminerError, EXAMINER_MODEL } from "./examiner.js";
 
 const PER_USER = Number(process.env.PRECISELY_GRADES_PER_DAY || 10);
 const ANON_TOTAL = Number(process.env.PRECISELY_ANON_GRADES_PER_DAY || 50);
@@ -22,7 +23,6 @@ const originOf = (req) => ({
   source: req.headers.origin || req.headers.referer || "",
 });
 
-export const config = { api: { bodyParser: { sizeLimit: "300kb" } } };
 
 async function allowance(req, session) {
   const day = periodKey("day");

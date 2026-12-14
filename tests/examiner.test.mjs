@@ -102,14 +102,14 @@ const mkRes = () => { const r = { code: 200, body: null, status(c) { r.code = c;
 const mkReq = (body) => ({ method: "POST", headers: { host: "precisely.test", origin: "https://precisely.test" }, body, socket: {} });
 
 await t("/api/speaking-grade không có key Claude: trả báo cáo giả lập, gắn mock", async () => {
-  const { default: h } = await import("../api/speaking-grade.js");
+  const { default: h } = await import("../api/_lib/speaking-grade.js");
   const res = mkRes(); await h(mkReq({ answers: [ans(), ans({ part: 2 })] }), res);
   assert.equal(res.body.ok, true); assert.equal(res.body.mock, true); assert.ok(res.body.report.overall >= 1);
   const r2 = mkRes(); await h({ ...mkReq({ answers: [ans()] }), headers: { host: "a.test", origin: "https://evil.test" } }, r2); assert.equal(r2.code, 403);
   const r3 = mkRes(); await h(mkReq({ answers: [] }), r3); assert.equal(r3.code, 400);
 });
 await t("/api/speaking-chunk không có key Azure: trả dữ liệu giả lập, từ chối đoạn quá 30 s", async () => {
-  const { default: h } = await import("../api/speaking-chunk.js");
+  const { default: h } = await import("../api/_lib/speaking-chunk.js");
   const wav = (sec) => { const b = Buffer.alloc(44 + sec * 32000); b.write("RIFF", 0); b.writeUInt32LE(32000, 28); return b.toString("base64"); };
   const res = mkRes(); await h(mkReq({ audio: wav(5), hintText: "I like music a lot" }), res);
   assert.equal(res.body.ok, true); assert.equal(res.body.mock, true); assert.equal(res.body.words.length, 5);
@@ -172,6 +172,14 @@ await t("báo cáo: hiện mốc nghe lại, thoát ký tự HTML, giả lập c
   const html = C.renderReport(rep, { mock: true, notes: [], weakWords: [{ answer: 1, t: "00:04", w: "think", acc: 40 }], fluencyRows: ["<tr><td>1</td></tr>"], questions: ["Q1"] });
   assert.ok(!html.includes("<img")); assert.match(html, /&lt;img/);
   assert.match(html, /data-a="1" data-t="00:03"/); assert.match(html, /bản giả lập/); assert.match(html, /không phải điểm thi chính thức/);
+});
+
+await t("/api/pronounce chuyển đúng sang chấm chi tiết theo mode (≤12 function)", async () => {
+  const { default: h } = await import("../api/pronounce.js");
+  const res = mkRes(); await h({ ...mkReq({ answers: [ans()] }), query: { mode: "grade" } }, res);
+  assert.equal(res.body.mock, true); assert.ok(res.body.report);
+  const v = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.ok(v.rewrites.some((r) => r.source === "/api/speaking-grade" && r.destination === "/api/pronounce?mode=grade"));
 });
 
 console.log(`\n${n} kiểm tra đạt`);

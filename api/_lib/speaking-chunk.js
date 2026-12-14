@@ -1,5 +1,6 @@
 // POST /api/speaking-chunk  { audio: <base64 WAV 16k mono ≤30s>, hintText?: "<bản chép của trình duyệt>" }
 // → { ok, mock, text, scores, words[{w,start,end,acc,err}], weakPhonemes, remainingSeconds }
+// (vercel.json chuyển /api/speaking-chunk tới /api/pronounce?mode=...: gói Vercel Hobby chỉ cho 12 function.)
 //
 // Một đoạn của một câu trả lời trong bài thi Speaking. Client tự cắt câu trả lời thành các đoạn
 // ≤28 giây tại chỗ im lặng nhất rồi gửi lần lượt. Endpoint này TIÊU TIỀN như /api/pronounce nên
@@ -8,17 +9,16 @@
 //
 // Azure đã cấu hình mà lỗi: không trả dữ liệu giả, không trừ phút. Client sẽ quay về bản chép
 // của trình duyệt cho câu đó.
-import { getSession } from "./_lib/session.js";
-import { checkQuota, recordUsage } from "./_lib/quota.js";
-import { wavSeconds, sameOrigin, MAX_CLIP_SECONDS } from "./_lib/quota-rules.js";
-import { recognize, assess, mockChunk } from "./_lib/azure-speech.js";
+import { getSession } from "./session.js";
+import { checkQuota, recordUsage } from "./quota.js";
+import { wavSeconds, sameOrigin, MAX_CLIP_SECONDS } from "./quota-rules.js";
+import { recognize, assess, mockChunk } from "./azure-speech.js";
 
 const originOf = (req) => ({
   host: req.headers["x-forwarded-host"] || req.headers.host || "",
   source: req.headers.origin || req.headers.referer || "",
 });
 
-export const config = { api: { bodyParser: { sizeLimit: "2mb" } } };
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
