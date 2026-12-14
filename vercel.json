@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "functions": {
+    "api/speaking-grade.js": { "maxDuration": 120 },
+    "api/speaking-chunk.js": { "maxDuration": 30 }
+  },
   "rewrites": [
     { "source": "/sso", "destination": "/api/sso" }
   ],
