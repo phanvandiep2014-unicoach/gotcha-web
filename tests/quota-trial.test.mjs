@@ -1,5 +1,5 @@
 // Gói Thử sức 49k (19/12/2026): 15 phút, ô đếm riêng, không dính vào 15 phút Thử miễn phí.
-// Chạy: node --test tests/
+// Chạy: node --test tests/*.test.mjs
 import test from "node:test";
 import assert from "node:assert";
 import { PLANS, periodKey, planFor } from "../api/_lib/quota-rules.js";
