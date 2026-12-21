@@ -12,7 +12,7 @@ import { getUsageSeconds, addUsageSeconds } from "./db.js";
 import {
   PLANS, MAX_CLIP_SECONDS, SANDBOX_SECONDS, periodKey, planFor, decide,
 } from "./quota-rules.js";
-import { entitledSpeakPlan } from "./entitlement.js";
+import { entitledSpeakPlan, entitlementInfo } from "./entitlement.js";
 
 /** Gói nói thật của phiên: phiên tự mang plan thì dùng, không thì hỏi WriteRight. */
 async function sessionPlan(session) {
@@ -105,6 +105,10 @@ export async function quotaStatus(req, session) {
   const { seconds: limit, window, label } = PLANS[plan];
   let used = 0;
   try { used = await getUsageSeconds(session.sub, periodKey(window)); } catch {}
+  // laureate/enrolled: cho lớp "nói lại câu" (noi-lai.js) biết có mở so sánh trước/sau không. Lấy từ bộ nhớ đệm 5 phút.
+  let ent = { laureate: false, enrolled: false };
+  try { ent = await entitlementInfo(session); } catch {}
   return { scope: "account", plan, planLabel: label, limitSeconds: limit,
-    usedSeconds: used, remainingSeconds: Math.max(0, limit - used), window };
+    usedSeconds: used, remainingSeconds: Math.max(0, limit - used), window,
+    laureate: !!ent.laureate, enrolled: !!ent.enrolled };
 }
