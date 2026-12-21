@@ -18,6 +18,9 @@ export const PLANS = {
   // Phải khớp writeright/components/PricingRoyal.tsx (45 / 90 phút mỗi tháng).
   scholar: { label: "Scholar", seconds: 45 * 60, window: "month" },
   laureate: { label: "Laureate", seconds: 90 * 60, window: "month" },
+  // Gói Thử sức 49k (19/12/2026): 15 phút dùng trong 14 ngày (WriteRight đặt speak_expires_at),
+  // một lần mỗi tài khoản. Ô đếm riêng "pack" để không dính vào 15 phút Thử miễn phí ("trial").
+  trial: { label: "Thử sức", seconds: 15 * 60, window: "pack" },
   // Class seats get a deliberately smaller allowance than retail: at 20 minutes each a
   // busy class turns the plan loss-making. See §3.3 of the pricing document.
   classroom: { label: "Lớp", seconds: 12 * 60, window: "month" },
@@ -38,6 +41,7 @@ const pad = (n) => String(n).padStart(2, "0");
 /** Bucket a moment in time belongs to. UTC so a device clock cannot shift a month. */
 export function periodKey(window, now = new Date()) {
   if (window === "once") return "trial";
+  if (window === "pack") return "pack";
   if (window === "day") return `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
   return `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}`;
 }
