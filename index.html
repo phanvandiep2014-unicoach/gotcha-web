@@ -41,8 +41,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(17,24,58,.96);backdrop-f
 .nav .links{margin-left:auto;display:flex;gap:22px;align-items:center}
 .nav .links a{color:var(--parchment);font-family:var(--fu);font-size:.8rem;letter-spacing:.04em}
 .nav .links a:hover{color:var(--gold-light)}
+/* .nav .links a (chữ kem) mạnh hơn .btn.gold nên đè màu chữ nút vàng: đặt lại chữ Sapphire */
+.nav .links a.btn.gold,.nav .links a.btn.gold:hover{color:var(--sapphire);font-weight:700}
 @media(max-width:640px){.nav{flex-wrap:wrap;row-gap:6px}.nav .links{width:100%;margin-left:0;gap:2px 14px;flex-wrap:wrap}.nav .links a{padding:10px 2px}.nav .links a.btn{order:-1;flex:1 0 100%;text-align:center}}
-.btn{display:inline-block;font-family:var(--fu);font-size:.82rem;letter-spacing:.05em;padding:11px 22px;border-radius:9px;cursor:pointer;border:1px solid var(--gold-dark)}
+.btn{display:inline-block;font-family:var(--fu);font-size:.82rem;letter-spacing:.05em;padding:11px 22px;border-radius:8px;cursor:pointer;border:1px solid var(--gold-dark)}
 .btn.gold{background:var(--foil);color:var(--sapphire);font-weight:700}
 .btn.gold:hover{filter:brightness(1.07)}
 .btn.ghost{background:transparent;color:var(--gold-light)}
@@ -160,7 +162,7 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
       <a href="profile">Hồ sơ</a>
       <a href="chat">Duke</a>
       <a href="test">Thi thử</a>
-      <a class="btn gold" href="try">✦ Luyện thử miễn phí</a>
+      <a class="btn gold" href="try">Luyện thử miễn phí</a>
     </div>
   </div>
 </header>
@@ -171,9 +173,9 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
   <h1>Luyện nói IELTS<br><em>tự tin mỗi ngày</em></h1>
   <p class="lead">Ghi âm 60 giây trên bất kỳ đề nào. Nhận phản hồi chi tiết về từ vựng, ngữ pháp và nhịp nói — giải thích bằng tiếng Việt — trong vài giây.</p>
   <div class="cta">
-    <a class="btn gold big" href="try">✦ Bắt đầu nói ngay — Miễn phí</a>
-    <a class="btn ghost big" href="test">📝 Thi thử IELTS</a>
-    <a class="btn ghost big" href="chat">👑 Trò chuyện cùng Duke</a>
+    <a class="btn gold big" href="try">Bắt đầu nói ngay — Miễn phí</a>
+    <a class="btn ghost big" href="test">Thi thử IELTS</a>
+    <a class="btn ghost big" href="chat">Trò chuyện cùng Duke</a>
     <a class="btn ghost big" href="#how">Xem cách hoạt động</a>
   </div>
   <p class="note">Không cần cài đặt · nói ngay trong trình duyệt · bạn quyết định bản ghi nào được gửi đi chấm</p>
@@ -250,7 +252,7 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
   <div class="wrap">
     <div class="kicker">BẢNG GIÁ</div>
     <h2 class="title">Bắt đầu miễn phí</h2>
-    <p class="sub">Luyện nói và nhận phản hồi thì miễn phí trọn đời. Chỉ phần chấm phát âm mới tính theo phút — vì mỗi phút chấm là chi phí thật, và chúng mình muốn nói thẳng điều đó.</p>
+    <p class="sub">Luyện nói và nhận phản hồi thì miễn phí trọn đời. Chỉ phần chấm phát âm mới tính theo phút — vì mỗi phút chấm là chi phí thật, và chúng tôi muốn nói thẳng điều đó.</p>
     <div class="tiers">
       <div class="tier">
         <h3>Miễn phí trọn đời</h3>
@@ -287,7 +289,7 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
         <a class="btn ghost" href="https://writeright.unicoach.vn/pricing?plan=laureate_quarterly">Chọn Laureate</a>
       </div>
     </div>
-    <p class="sub" style="margin:26px auto 0;font-size:.92rem">Vì sao có hạn mức phút: chấm một phút nói tốn tiền thật ở phía chúng mình. Bán “không giới hạn” thì hoặc là chấm dối, hoặc là đóng cửa. Chọn cách thứ ba: nói rõ hạn mức, và cho miễn phí trọn đời phần nào thật sự rẻ. Thanh toán qua WriteRight; đăng nhập Precisely bằng đúng email đó để gói tự nhận.</p>
+    <p class="sub" style="margin:26px auto 0;font-size:.92rem">Vì sao có hạn mức phút: chấm một phút nói tốn tiền thật ở phía chúng tôi. Bán “không giới hạn” thì hoặc là chấm dối, hoặc là đóng cửa. Chọn cách thứ ba: nói rõ hạn mức, và cho miễn phí trọn đời phần nào thật sự rẻ. Thanh toán qua WriteRight; đăng nhập Precisely bằng đúng email đó để gói tự nhận.</p>
   </div>
 </section>
 
@@ -298,7 +300,7 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
     <h2 class="title">Tuyển 50 bạn dùng thử — miễn phí Premium 6 tháng</h2>
     <p class="sub">Ghi âm 4 bài nói mỗi tuần trong 3 tuần và góp ý thật lòng. Đổi lại: miễn phí Premium 6 tháng, và 2 bài của bạn được giám khảo IELTS có chứng chỉ chấm kèm nhận xét.</p>
     <p style="font-family:var(--fs);font-style:italic;color:var(--gold-dark);margin-bottom:24px">Không cần trình độ cao — cần đủ mọi band, cả bạn hay hồi hộp khi nói. Bạn kiểm tra app, app không kiểm tra bạn.</p>
-    <a class="btn gold big" href="mailto:phan@unicoach.vn?subject=Đăng%20ký%20beta%20Precisely&body=Xin%20chào%2C%20mình%20muốn%20tham%20gia%20beta%20Precisely.%0ABand%20hiện%20tại%3A%0AMiền%20(Bắc%2FTrung%2FNam)%3A%0AThiết%20bị%3A">✦ Đăng ký tham gia beta</a>
+    <a class="btn gold big" href="mailto:phan@unicoach.vn?subject=Đăng%20ký%20beta%20Precisely&body=Xin%20chào%2C%20mình%20muốn%20tham%20gia%20beta%20Precisely.%0ABand%20hiện%20tại%3A%0AMiền%20(Bắc%2FTrung%2FNam)%3A%0AThiết%20bị%3A">Đăng ký tham gia beta</a>
   </div>
 </section>
 
@@ -308,10 +310,10 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
     <div class="kicker">CÂU HỎI THƯỜNG GẶP</div>
     <h2 class="title">Bạn có thể thắc mắc</h2>
     <div style="margin-top:30px">
-      <details open><summary>Precisely có chấm điểm band IELTS không?</summary><p>Bài Thi thử đưa ra một <b>khoảng band ước tính</b> cho 4 tiêu chí, không phải một con số duy nhất — vì một con số duy nhất sẽ chính xác hơn mức chúng mình thực sự biết. Bộ chấm chưa được hiệu chuẩn với giám khảo IELTS thật, nên hãy dùng nó để <b>đo tiến bộ của chính bạn</b>, đừng dùng để dự đoán điểm thi. Khi hiệu chuẩn xong, chúng mình sẽ công bố công khai sai số đo được — kể cả khi con số đó không đẹp.</p></details>
+      <details open><summary>Precisely có chấm điểm band IELTS không?</summary><p>Bài Thi thử đưa ra một <b>khoảng band ước tính</b> cho 4 tiêu chí, không phải một con số duy nhất — vì một con số duy nhất sẽ chính xác hơn mức chúng tôi thực sự biết. Bộ chấm chưa được hiệu chuẩn với giám khảo IELTS thật, nên hãy dùng nó để <b>đo tiến bộ của chính bạn</b>, đừng dùng để dự đoán điểm thi. Khi hiệu chuẩn xong, chúng tôi sẽ công bố công khai sai số đo được — kể cả khi con số đó không đẹp.</p></details>
       <details><summary>Cần cài app không?</summary><p>Không. Bản web chạy ngay trong trình duyệt. Trên điện thoại, bạn có thể “Thêm vào màn hình chính” để dùng như một app.</p></details>
       <details><summary>Dùng trình duyệt nào?</summary><p>Chrome trên máy tính hoặc Android hoạt động tốt nhất. Safari trên iPhone chưa hỗ trợ nhận dạng giọng nói đầy đủ — bạn hãy dùng Chrome, hoặc chờ app native sắp ra mắt.</p></details>
-      <details><summary>Giọng nói của mình có bị lưu lại không?</summary><p>Có hai trường hợp, và chúng mình muốn nói rõ cả hai. <b>Khi bạn luyện bình thường</b>, âm thanh không rời khỏi máy bạn: phần phân tích từ vựng, ngữ pháp và nhịp nói chạy ngay trong trình duyệt. <b>Khi bạn bấm chấm phát âm</b>, đoạn ghi âm được gửi tới dịch vụ chấm phát âm của Microsoft Azure để lấy điểm từng âm — server của chúng mình chỉ chuyển tiếp và không giữ lại file. Bạn luôn là người bấm nút đó.</p></details>
+      <details><summary>Giọng nói của mình có bị lưu lại không?</summary><p>Có hai trường hợp, và chúng tôi muốn nói rõ cả hai. <b>Khi bạn luyện bình thường</b>, âm thanh không rời khỏi máy bạn: phần phân tích từ vựng, ngữ pháp và nhịp nói chạy ngay trong trình duyệt. <b>Khi bạn bấm chấm phát âm</b>, đoạn ghi âm được gửi tới dịch vụ chấm phát âm của Microsoft Azure để lấy điểm từng âm — server của chúng tôi chỉ chuyển tiếp và không giữ lại file. Bạn luôn là người bấm nút đó.</p></details>
       <details><summary>Mình mới band 4.0, có dùng được không?</summary><p>Rất phù hợp. Precisely thiết kế cho mọi trình độ, và phản hồi bằng tiếng Việt giúp bạn hiểu ngay cả khi vốn tiếng Anh còn hạn chế.</p></details>
     </div>
   </div>
@@ -321,11 +323,11 @@ h2.title{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.25rem,3.
 <section class="final">
   <h2>Sẵn sàng nói tự tin hơn?</h2>
   <p>Bài luyện đầu tiên chỉ mất 60 giây. Bắt đầu từ bạn — cùng nhau vươn tới đỉnh cao.</p>
-  <a class="btn gold big" href="try">✦ Luyện nói ngay — Miễn phí</a>
+  <a class="btn gold big" href="try">Luyện nói ngay — Miễn phí</a>
 </section>
 
 <footer>
-  <div class="m">“Per te, ad astra” — bắt đầu từ bạn, cùng nhau vươn tới đỉnh cao</div>
+  <div class="m">“Per te, ad astra” — bằng nỗ lực tự thân, vươn tới các vì sao</div>
   <div>
     <a href="try">Luyện thử</a> ·
     <a href="https://writeright.unicoach.vn/" target="_blank" rel="noopener">WriteRight</a> ·
