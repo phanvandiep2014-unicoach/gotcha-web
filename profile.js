@@ -8,7 +8,7 @@
        </div>`,L=s?`<div class="pcard">
          <div class="lbl">BAND \u01AF\u1EDAC T\xCDNH G\u1EA6N NH\u1EA4T \xB7 LATEST ESTIMATE</div>
          <div class="bandrow"><div class="bandbig">${s.low.toFixed(1)}\u2013${s.high.toFixed(1)}</div>
-           <div class="bandmeta">4 ti\xEAu ch\xED \xB7 ${s.day}</div></div>
+           <div class="bandmeta">${s.criteria.length}/4 ti\xEAu ch\xED \xB7 ${s.day}</div></div>
          <div class="critmini">${s.criteria.map(c=>`
            <div class="cm"><span>${c.name_vi}</span><div class="cmbar"><div style="width:${Math.round(c.band/9*100)}%"></div></div><b>${c.band.toFixed(1)}</b></div>`).join("")}</div>
        </div>`:`<div class="pcard muted"><div class="lbl">BAND \u01AF\u1EDAC T\xCDNH</div>
