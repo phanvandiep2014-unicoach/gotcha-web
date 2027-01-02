@@ -33,6 +33,7 @@ export default async function handler(req, res) {
     `Bài thi thử Speaking ngày ${day}.`,
     crit.length ? crit.map((c) => `${c.name_vi || c.key}: ${half(c.band)}`).join(' · ') : '',
     b.low != null && b.high != null ? `Khoảng ước tính ${half(b.low)}–${half(b.high)}.` : '',
+    crit.length < 4 ? `Tính trên ${crit.length}/4 tiêu chí.` : '',
     'Đây là điểm tự luyện, không phải điểm IELTS chính thức.',
   ].filter(Boolean).join('\n');
 

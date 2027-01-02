@@ -42,18 +42,22 @@ function mockResult(refText) {
   };
 }
 
-function normalizeAzure(json) {
+// REST trả điểm nằm THẲNG trên NBest và Words; SDK thì lồng trong PronunciationAssessment. Đọc được cả hai:
+// chỉ đọc kiểu lồng thì mọi lượt chấm thật qua REST đều ra 0.
+// https://learn.microsoft.com/azure/ai-services/speech-service/rest-speech-to-text-short
+export function normalizeAzure(json) {
   const nb = (json.NBest && json.NBest[0]) || {};
-  const pa = nb.PronunciationAssessment || {};
+  const diem = (o) => (o && o.PronunciationAssessment) || o || {};
+  const pa = diem(nb);
   const words = (nb.Words || []).map((w) => ({
     w: w.Word,
-    accuracy: Math.round(w.PronunciationAssessment?.AccuracyScore ?? 0),
-    error: w.PronunciationAssessment?.ErrorType || "None",
+    accuracy: Math.round(diem(w).AccuracyScore ?? 0),
+    error: diem(w).ErrorType || "None",
   }));
   // collect lowest-scoring phonemes across words
   const phon = [];
   (nb.Words || []).forEach((w) => (w.Phonemes || []).forEach((p) =>
-    phon.push({ p: p.Phoneme, accuracy: Math.round(p.PronunciationAssessment?.AccuracyScore ?? 0) })));
+    phon.push({ p: p.Phoneme, accuracy: Math.round(diem(p).AccuracyScore ?? 0) })));
   phon.sort((a, b) => a.accuracy - b.accuracy);
   const seen = new Set(); const weak = [];
   for (const x of phon) { if (!seen.has(x.p)) { seen.add(x.p); weak.push(x); } if (weak.length >= 4) break; }
@@ -103,13 +107,14 @@ export default async function handler(req, res) {
 
   try {
     const cfg = Buffer.from(JSON.stringify({
-      ReferenceText: refText || "",
+      // Nói tự do: bỏ hẳn ReferenceText để Azure chấm không theo câu mẫu (giống LMS).
+      ...(refText ? { ReferenceText: refText } : {}),
       GradingSystem: "HundredMark",
       Granularity: "Phoneme",
       Dimension: "Comprehensive",
       EnableProsodyAssessment: true,
     })).toString("base64");
-    const url = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US`;
+    const url = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`;
     const r = await fetch(url, {
       method: "POST",
       headers: {
@@ -133,8 +138,11 @@ export default async function handler(req, res) {
     const json = await r.json();
     if (json.RecognitionStatus && json.RecognitionStatus !== "Success")
       return res.status(200).json({ ok: false, reason: json.RecognitionStatus, hint: "Nói to, rõ và thử lại." });
+    const kq = normalizeAzure(json);
+    // Không có điểm hoặc không có từ nào thì báo chưa chấm được, không hiện điểm 0 như thật.
+    if (!kq.words.length || !(kq.accuracy > 0)) return res.status(200).json({ ok: false, reason: "chưa nghe rõ", hint: "Nói to, rõ và thử lại." });
     return res.status(200).json({
-      ...normalizeAzure(json),
+      ...kq,
       remainingSeconds: Math.max(0, Math.round((verdict.remaining ?? 0))),
     });
   } catch (e) {
